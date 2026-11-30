@@ -1,0 +1,24 @@
+[project]
+name = "sample-mcp-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain-google-genai>=4.5.3",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+    "python-dotenv>=1.2.4",
+]
+
+[tool.uv]
+# This machine is an Intel Mac (x86_64) on macOS 13 without Xcode Command Line Tools,
+# so packages can't be compiled from source. Force uv to pick versions that ship
+# prebuilt x86_64 macOS wheels (e.g. cryptography <49, which dropped Intel-Mac wheels).
+# no-build: never compile from source; only accept prebuilt wheels, so the
+# resolver backtracks to the newest version that has an Intel-Mac wheel.
+no-build = true
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
